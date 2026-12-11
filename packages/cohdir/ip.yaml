@@ -1,0 +1,32 @@
+name: cohdir
+version: 0.1.0
+spec: '2.0'
+kind: library
+lang:
+- bh
+- bsv
+identity:
+  slug: cohdir-openxirang-bsv
+  display_name: OpenXiRang L4 Cache-Coherence Directory Home Node
+  summary: Parameterized MSI directory home node enforcing SWMR invariants over CohIf semantics.
+  category: memory
+  maturity: formal
+deps:
+  xrabi: ^0.1
+params:
+  sets:
+    type: choice
+    values:
+    - 16
+    - 32
+    default: 16
+  sharers:
+    type: choice
+    values:
+    - 4
+    - 8
+    default: 4
+test:
+  noarea:
+  - sets
+  - sharers

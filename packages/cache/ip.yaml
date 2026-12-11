@@ -1,13 +1,14 @@
 name: cache
 version: 0.1.0
-spec: '0.3'
+spec: '2.0'
 kind: ip
 lang:
 - bsv
 identity:
-  slug: cache-xirang-bsv
+  slug: cache-openxirang-bsv
   display_name: Multi-level configurable L1/L2/L3 cache
-  summary: Configurable N-way set-associative L1/L2/L3 cache with FIFO/PLRU/LRU/Random replacement, write-back/write-through, Hsiao SECDED ECC, and Zicbom.
+  summary: Configurable N-way set-associative L1/L2/L3 cache with FIFO/PLRU/LRU/Random
+    replacement, write-back/write-through, Hsiao SECDED ECC, and Zicbom.
   category: memory
   subcategories:
   - cache
@@ -24,32 +25,49 @@ params:
   cachedBit:
     type: int
     default: 31
-    range: [0, 31]
+    range:
+    - 0
+    - 31
     desc: Address bit that marks cacheable memory vs MMIO bypass.
   lines:
     type: int
     default: 8
-    range: [1, 256]
+    range:
+    - 1
+    - 256
     desc: Number of cache sets.
   wpl:
     type: int
     default: 4
-    range: [1, 16]
+    range:
+    - 1
+    - 16
     desc: Words per cache line.
   ways:
     type: choice
-    values: [1, 2, 4, 8]
+    values:
+    - 1
+    - 2
+    - 4
+    - 8
     default: 1
     desc: Set associativity ways.
 features:
   level:
     type: choice
-    values: [1, 2, 3]
+    values:
+    - 1
+    - 2
+    - 3
     default: 1
     desc: Cache hierarchy level (L1, L2, L3).
   repl:
     type: choice
-    values: [fifo, plru, lru, random]
+    values:
+    - fifo
+    - plru
+    - lru
+    - random
     default: fifo
     desc: Replacement policy.
   stats:
@@ -67,12 +85,15 @@ features:
     default: false
 tasks:
   cascade:
-    desc: Multi-level L1 -> L2 -> L3 cascade verification with stalled downstream memory
+    desc: Multi-level L1 -> L2 -> L3 cascade verification with stalled downstream
+      memory
     run: bash htest/cascade.sh {{out}}
     timeout: 600
 test:
   upstream:
-  - { name: cascade, task: cascade, timeout: 600 }
+  - name: cascade
+    task: cascade
+    timeout: 600
 emit:
 - kind: bsv
   package: Cache
@@ -82,9 +103,14 @@ emit:
   pins:
   - name: up
     type: RegTarget
-    targs: [32, 32]
+    targs:
+    - 32
+    - 32
   - name: down
     type: RegManager
-    targs: [32, 32]
+    targs:
+    - 32
+    - 32
 deps:
-  hwcore: ^0.1
+  xrabi: ^0.1
+  xrmath: ^0.1

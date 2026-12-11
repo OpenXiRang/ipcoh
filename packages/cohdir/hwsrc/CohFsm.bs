@@ -1,0 +1,55 @@
+package CohFsm(
+  DirState(..),
+  DirStepOut(..),
+  dirSwmrOk,
+  cohAcquireShared,
+  cohAcquireExclusive,
+  cohRelease
+) where
+
+data DirState = DirInvalid | DirShared | DirModified
+  deriving (Bits, Eq, FShow)
+
+struct DirStepOut n =
+    nextState   :: DirState
+    nextSharers :: Bit n
+    probeMask   :: Bit n
+    grantMod    :: Bool
+  deriving (Bits, Eq, FShow)
+
+dirSwmrOk :: (Add 1 k n) => DirState -> Bit n -> Bool
+dirSwmrOk st sh =
+  case st of
+    DirInvalid  -> sh == 0
+    DirShared   -> sh /= 0
+    DirModified -> (sh /= 0) && ((sh & (sh - 1)) == 0)
+
+cohAcquireShared :: DirState -> Bit n -> Bit n -> DirStepOut n
+cohAcquireShared st curSh reqMask =
+  let pm = if st == DirModified then (curSh & invert reqMask) else 0
+  in DirStepOut {
+    nextState   = DirShared;
+    nextSharers = curSh | reqMask;
+    probeMask   = pm;
+    grantMod    = False
+  }
+
+cohAcquireExclusive :: DirState -> Bit n -> Bit n -> DirStepOut n
+cohAcquireExclusive st curSh reqMask =
+  let pm = if st == DirInvalid then 0 else (curSh & invert reqMask)
+  in DirStepOut {
+    nextState   = DirModified;
+    nextSharers = reqMask;
+    probeMask   = pm;
+    grantMod    = True
+  }
+
+cohRelease :: DirState -> Bit n -> Bit n -> DirStepOut n
+cohRelease st curSh reqMask =
+  let ns = curSh & invert reqMask
+  in DirStepOut {
+    nextState   = if ns == 0 then DirInvalid else DirShared;
+    nextSharers = ns;
+    probeMask   = 0;
+    grantMod    = False
+  }

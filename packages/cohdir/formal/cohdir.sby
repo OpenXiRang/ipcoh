@@ -1,0 +1,15 @@
+[options]
+mode bmc
+depth 6
+
+[engines]
+smtbmc bitwuzla
+
+[script]
+read -formal mkCohdirFormalTop.v
+read -formal -sv cohdir_props.sv
+prep -top cohdir_props
+
+[files]
+build/mkCohdirFormalTop.v
+cohdir_props.sv
