@@ -1,0 +1,90 @@
+name: cache
+version: 0.1.0
+spec: '0.3'
+kind: ip
+lang:
+- bsv
+identity:
+  slug: cache-xirang-bsv
+  display_name: Multi-level configurable L1/L2/L3 cache
+  summary: Configurable N-way set-associative L1/L2/L3 cache with FIFO/PLRU/LRU/Random replacement, write-back/write-through, Hsiao SECDED ECC, and Zicbom.
+  category: memory
+  subcategories:
+  - cache
+  ip_family: cache
+  integration_profile: []
+  maturity: simulated
+contract:
+  version: 1
+  ctrl:
+    shape: flat
+    aw: 8
+    dw: 32
+params:
+  cachedBit:
+    type: int
+    default: 31
+    range: [0, 31]
+    desc: Address bit that marks cacheable memory vs MMIO bypass.
+  lines:
+    type: int
+    default: 8
+    range: [1, 256]
+    desc: Number of cache sets.
+  wpl:
+    type: int
+    default: 4
+    range: [1, 16]
+    desc: Words per cache line.
+  ways:
+    type: choice
+    values: [1, 2, 4, 8]
+    default: 1
+    desc: Set associativity ways.
+features:
+  level:
+    type: choice
+    values: [1, 2, 3]
+    default: 1
+    desc: Cache hierarchy level (L1, L2, L3).
+  repl:
+    type: choice
+    values: [fifo, plru, lru, random]
+    default: fifo
+    desc: Replacement policy.
+  stats:
+    type: bool
+    default: true
+    desc: Hit and miss counters.
+  writeBack:
+    type: bool
+    default: false
+  ecc:
+    type: bool
+    default: false
+  zicbom:
+    type: bool
+    default: false
+tasks:
+  cascade:
+    desc: Multi-level L1 -> L2 -> L3 cascade verification with stalled downstream memory
+    run: bash htest/cascade.sh {{out}}
+    timeout: 600
+test:
+  upstream:
+  - { name: cascade, task: cascade, timeout: 600 }
+emit:
+- kind: bsv
+  package: Cache
+  module: mkCache
+  config_type: CacheCfg
+  interface: CacheIfc
+  pins:
+  - name: up
+    type: RegTarget
+    targs: [32, 32]
+  - name: down
+    type: RegManager
+    targs: [32, 32]
+deps:
+  hwcore: ^0.1
