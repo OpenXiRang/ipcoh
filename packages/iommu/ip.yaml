@@ -1,0 +1,51 @@
+name: iommu
+version: 0.1.0
+spec: '0.3'
+kind: ip
+lang: bsv
+identity:
+  slug: iommu-xirang-bsv
+  display_name: RISC-V IOMMU translation unit
+  summary: IOMMU/SMMU DMA address translation unit with IOTLB, fault queue, and invalidation.
+  category: peripheral
+  subcategories:
+  - iommu
+  ip_family: iommu
+  integration_profile:
+  - apb4-slave
+  maturity: simulated
+contract:
+  version: 1
+  ctrl:
+    shape: flat
+    aw: 8
+    dw: 32
+  irq:
+  - name: irq
+    kind: level
+params:
+  tlbEntries:
+    type: int
+    default: 4
+    range: [2, 16]
+features: {}
+test:
+  unused:
+  - entry_iova
+  - entry_iova_wr
+  - fctl_inval_wr
+  - ipsr_wr
+  - req_iova
+  - req_iova_wr
+emit:
+- kind: bsv
+  package: Iommu
+  module: mkIommu
+  config_type: IommuCfg
+  interface: IommuIfc
+  ctrl: regs
+- kind: verilog-flat
+  bus: apb4
+deps:
+  hwcore: ^0.1
+  amba: ^0.1

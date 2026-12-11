@@ -1,0 +1,58 @@
+ip: iommu
+contract: { aw: 8, dw: 32 }
+base: 0x10016000
+size: 0x100
+regs:
+  - name: fctl
+    offset: 0x00
+    desc: IOMMU control (bit0=translate_en, bit1=inval_all)
+    fields:
+      - { name: en, bits: "0:0", sw: rw, hw: r, reset: 0 }
+      - { name: inval, bits: "1:1", sw: rw, hw: rw, swmod: true, reset: 0 }
+  - name: ipsr
+    offset: 0x04
+    desc: interrupt pending status (bit0 fault, W1C)
+    fields:
+      - { name: val, width: 32, sw: rw, hw: rw, swmod: true, reset: 0 }
+  - name: entry_idx
+    offset: 0x08
+    desc: IOTLB slot selector
+    fields:
+      - { name: idx, bits: "7:0", sw: rw, hw: r, reset: 0 }
+  - name: entry_iova
+    offset: 0x0C
+    desc: IOTLB entry IOVA[31:12] and flags (bit0=V, bit1=R, bit2=W)
+    fields:
+      - { name: val, width: 32, sw: rw, hw: r, swmod: true, reset: 0 }
+  - name: entry_pa
+    offset: 0x10
+    desc: IOTLB entry PA[31:12] and dev_id[7:0]
+    fields:
+      - { name: val, width: 32, sw: rw, hw: r, reset: 0 }
+  - name: req_iova
+    offset: 0x14
+    desc: translation lookup trigger (IOVA[31:12], write[8], dev_id[7:0])
+    fields:
+      - { name: val, width: 32, sw: rw, hw: r, swmod: true, reset: 0 }
+  - name: rsp_pa
+    offset: 0x18
+    desc: translated physical address output
+    fields:
+      - { name: val, width: 32, sw: r, hw: w, volatile: true }
+  - name: fault_info
+    offset: 0x1C
+    desc: captured translation fault info
+    fields:
+      - { name: val, width: 32, sw: r, hw: w, volatile: true }
+  - name: arch_id
+    offset: 0xF4
+    desc: architecture identifier
+    fields: [{ name: val, width: 32, sw: r, hw: w, reset: 0 }]
+  - name: cap
+    offset: 0xF8
+    desc: hardware capability mask
+    fields: [{ name: val, width: 32, sw: r, hw: w, reset: 0 }]
+  - name: version
+    offset: 0xFC
+    desc: IP revision identifier
+    fields: [{ name: val, width: 32, sw: r, hw: w, reset: 0 }]
