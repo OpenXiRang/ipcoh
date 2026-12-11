@@ -1,0 +1,63 @@
+name: iopmp
+version: 0.1.0
+spec: '0.3'
+kind: ip
+lang:
+- bsv
+- bh
+identity:
+  slug: iopmp-xirang-bsv
+  display_name: RISC-V IOPMP Memory Protection Unit
+  summary: RISC-V IOPMP checker with TOR/NA4/NAPOT matching, RRID filtering, sticky lock bits, and violation capture.
+  category: security
+  subcategories:
+  - iopmp
+  - pmp
+  ip_family: iopmp
+  integration_profile:
+  - apb4-slave
+  maturity: simulated
+contract:
+  version: 1
+  ctrl:
+    shape: flat
+    aw: 8
+    dw: 32
+  irq:
+  - name: irq
+    kind: level
+params:
+  entries:
+    type: int
+    default: 8
+    range: [4, 16]
+features:
+  lockable:
+    type: bool
+    default: true
+    desc: Enforce irreversible sticky L lock bit on IOPMP entries
+test:
+  unused:
+  - entry_wr_wr
+  - entry_wr_wr_val
+  - chk_cmd_wr
+  - chk_cmd_wr_val
+  - err_clr_wr
+  - err_clr_wr_val
+  extra:
+  - entries: 4
+    lockable: false
+  - entries: 16
+    lockable: true
+emit:
+- kind: bsv
+  package: Iopmp
+  module: mkIopmp
+  config_type: IopmpCfg
+  interface: IopmpIfc
+  ctrl: regs
+- kind: verilog-flat
+  bus: apb4
+deps:
+  hwcore: ^0.1
+  amba: ^0.1

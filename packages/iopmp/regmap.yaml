@@ -1,0 +1,81 @@
+ip: iopmp
+contract: { aw: 8, dw: 32 }
+base: 0x10021000
+size: 0x100
+regs:
+  - name: srcmd_en
+    offset: 0x00
+    desc: Allowed requester RRID bitmask
+    fields: [{ name: val, width: 32, sw: rw, hw: r, reset: 1 }]
+  - name: entry_idx
+    offset: 0x04
+    desc: Entry index selector
+    fields: [{ name: val, width: 32, sw: rw, hw: r, reset: 0 }]
+  - name: entry_addr
+    offset: 0x08
+    desc: Staging entry boundary or NAPOT address
+    fields: [{ name: val, width: 32, sw: rw, hw: r, reset: 0 }]
+  - name: entry_cfg
+    offset: 0x0C
+    desc: Staging entry cfg ([0] R, [1] W, [2] X, [4:3] A, [7] L)
+    fields: [{ name: val, width: 32, sw: rw, hw: r, reset: 0 }]
+  - name: entry_wr
+    offset: 0x10
+    desc: Commit staging addr and cfg to selected entry
+    fields: [{ name: val, width: 32, sw: w, hw: na, swmod: true, wrdata: true, reset: 0 }]
+  - name: chk_rrid
+    offset: 0x14
+    desc: Probe requester RRID
+    fields: [{ name: val, width: 32, sw: rw, hw: r, reset: 0 }]
+  - name: chk_addr
+    offset: 0x18
+    desc: Probe 32-bit physical address
+    fields: [{ name: val, width: 32, sw: rw, hw: r, reset: 0 }]
+  - name: chk_attr
+    offset: 0x1C
+    desc: Probe access attribute (0 read, 1 write, 2 exec)
+    fields: [{ name: val, width: 32, sw: rw, hw: r, reset: 0 }]
+  - name: chk_cmd
+    offset: 0x20
+    desc: Write 1 to evaluate bus access probe
+    fields: [{ name: val, width: 32, sw: w, hw: na, swmod: true, wrdata: true, reset: 0 }]
+  - name: chk_sts
+    offset: 0x24
+    desc: Probe result ([0] allow, [1] deny, [2] done)
+    fields: [{ name: val, width: 32, sw: r, hw: w, volatile: true }]
+  - name: err_info
+    offset: 0x28
+    desc: Captured violation metadata ([15:8] rrid, [2:0] attr, [31] valid)
+    fields: [{ name: val, width: 32, sw: r, hw: w, volatile: true }]
+  - name: err_addr
+    offset: 0x2C
+    desc: Captured offending address
+    fields: [{ name: val, width: 32, sw: r, hw: w, volatile: true }]
+  - name: err_cfg
+    offset: 0x30
+    desc: Error reporting control ([0] irq_en)
+    fields: [{ name: val, width: 32, sw: rw, hw: r, reset: 0 }]
+  - name: err_clr
+    offset: 0x34
+    desc: Write 1 to clear violation flag and IRQ
+    fields: [{ name: val, width: 32, sw: w, hw: na, swmod: true, wrdata: true, reset: 0 }]
+  - name: entry0_addr_rd
+    offset: 0x38
+    desc: Live readback of entry 0 address
+    fields: [{ name: val, width: 32, sw: r, hw: w, volatile: true }]
+  - name: entry0_cfg_rd
+    offset: 0x3C
+    desc: Live readback of entry 0 config
+    fields: [{ name: val, width: 32, sw: r, hw: w, volatile: true }]
+  - name: arch_id
+    offset: 0xF4
+    desc: Architecture identifier
+    fields: [{ name: val, width: 32, sw: r, hw: w, volatile: true }]
+  - name: cap
+    offset: 0xF8
+    desc: Hardware capability mask
+    fields: [{ name: val, width: 32, sw: r, hw: w, volatile: true }]
+  - name: version
+    offset: 0xFC
+    desc: IP version identifier
+    fields: [{ name: val, width: 32, sw: r, hw: w, volatile: true }]

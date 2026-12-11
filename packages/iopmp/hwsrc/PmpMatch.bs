@@ -1,0 +1,19 @@
+package PmpMatch(
+  pmpMatch,
+  pmpPermOk
+) where
+
+pmpMatch :: Bit 32 -> Bit 32 -> Bit 32 -> Bit 2 -> Bool
+pmpMatch a prevA curA mode = case mode of
+  1 -> prevA <= a && a < curA
+  2 -> a[31:2] == curA[31:2]
+  3 ->
+    let mask :: Bit 32 = curA ^ (curA + 1)
+    in (a & invert mask) == (curA & invert mask)
+  _ -> False
+
+pmpPermOk :: Bit 8 -> Bit 2 -> Bool
+pmpPermOk cfg attr = case attr of
+  0 -> cfg[0:0] == 1
+  1 -> cfg[1:1] == 1
+  _ -> cfg[2:2] == 1
