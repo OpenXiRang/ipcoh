@@ -115,3 +115,10 @@ tasks:
       memory
     run: bash htest/cascade.sh {{out}}
     timeout: 600
+sched:
+  sigma:
+    ctrl:
+      req_to_rdy: false
+      req_to_rsp: true
+      rdy_to_req: false
+      rsp_to_req: false
