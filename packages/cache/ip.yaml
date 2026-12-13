@@ -2,6 +2,7 @@ name: cache
 version: 0.1.0
 spec: '2.0'
 kind: ip
+layer: L4
 lang:
 - bsv
 identity:
@@ -83,12 +84,6 @@ features:
   zicbom:
     type: bool
     default: false
-tasks:
-  cascade:
-    desc: Multi-level L1 -> L2 -> L3 cascade verification with stalled downstream
-      memory
-    run: bash htest/cascade.sh {{out}}
-    timeout: 600
 test:
   upstream:
   - name: cascade
@@ -114,3 +109,9 @@ emit:
 deps:
   xrabi: ^0.1
   xrmath: ^0.1
+tasks:
+  cascade:
+    desc: Multi-level L1 -> L2 -> L3 cascade verification with stalled downstream
+      memory
+    run: bash htest/cascade.sh {{out}}
+    timeout: 600
