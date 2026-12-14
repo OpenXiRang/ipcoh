@@ -15,7 +15,7 @@ identity:
   - cache
   ip_family: cache
   integration_profile: []
-  maturity: simulated
+  maturity: formal
 contract:
   version: 1
   ctrl:
