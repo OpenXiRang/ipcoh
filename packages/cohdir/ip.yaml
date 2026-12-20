@@ -32,6 +32,7 @@ test:
   - sharers
 deps:
   xrabi: ^0.1
+  xrmath: ^0.1
 sched:
   sigma:
     ctrl:

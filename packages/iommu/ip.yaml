@@ -3,7 +3,9 @@ version: 0.1.0
 spec: '2.0'
 kind: ip
 layer: L4
-lang: bsv
+lang:
+- bsv
+- bh
 identity:
   slug: iommu-openxirang-bsv
   display_name: RISC-V IOMMU translation unit
