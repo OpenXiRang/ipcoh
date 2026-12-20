@@ -1,0 +1,25 @@
+package IommuPtw(
+  IotlbPerm(..),
+  iommuPermCheck,
+  iommuParity
+) where
+
+struct IotlbPerm =
+    valid :: Bool
+    read  :: Bool
+    write :: Bool
+    msi   :: Bool
+  deriving (Bits, Eq, FShow)
+
+-- Check DMA access attributes (0=read, 1=write, 2=MSI write) against IOTLB entry permissions.
+iommuPermCheck :: IotlbPerm -> Bit 2 -> Bool
+iommuPermCheck p attr =
+  p.valid && case attr of
+    0 -> p.read
+    1 -> p.write
+    2 -> p.msi
+    _ -> False
+
+-- Odd parity protection bit for IOTLB tag/PPN entries.
+iommuParity :: Bit 32 -> Bit 1
+iommuParity v = reduceXor v

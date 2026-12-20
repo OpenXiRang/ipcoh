@@ -1,0 +1,15 @@
+[options]
+mode prove
+depth 4
+
+[engines]
+smtbmc bitwuzla
+
+[script]
+read -formal mkCohdirFormalTop.v
+read -formal -sv coh_prove_props.sv
+prep -top coh_prove_props
+
+[files]
+build/mkCohdirFormalTop.v
+coh_prove_props.sv

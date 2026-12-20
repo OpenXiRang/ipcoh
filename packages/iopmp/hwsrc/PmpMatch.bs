@@ -1,6 +1,8 @@
 package PmpMatch(
   pmpMatch,
-  pmpPermOk
+  pmpPermOk,
+  pmpDomainOk,
+  pmpBurstFits
 ) where
 
 pmpMatch :: Bit 32 -> Bit 32 -> Bit 32 -> Bit 2 -> Bool
@@ -17,3 +19,12 @@ pmpPermOk cfg attr = case attr of
   0 -> cfg[0:0] == 1
   1 -> cfg[1:1] == 1
   _ -> cfg[2:2] == 1
+
+-- RRID to Memory-Domain permission bitmask filter.
+pmpDomainOk :: Bit 16 -> Bit 4 -> Bool
+pmpDomainOk domMask rrid = ((domMask >> rrid) & 1) == 1
+
+-- Verify start and end byte of a burst both match the same allowed region.
+pmpBurstFits :: Bit 32 -> Bit 32 -> Bit 32 -> Bit 32 -> Bit 2 -> Bool
+pmpBurstFits startA endA prevA curA mode =
+  (endA >= startA) && pmpMatch startA prevA curA mode && pmpMatch endA prevA curA mode
