@@ -19,18 +19,18 @@
 <div align="center">
 <table>
 <tr><th align="center" valign="middle"><small><small>Package</small></small></th><th align="center" valign="middle"><small><small>Maturity</small></small></th><th align="center" valign="middle"><small><small>Summary</small></small></th></tr>
-<tr><td align="center" valign="middle"><small><small><code>cache</code></small></small></td><td align="center" valign="middle"><small><small><code>simulated</code></small></small></td><td align="center" valign="middle"><small><small>Configurable N-way set-associative L1/L2/L3 cache with FIFO/PLRU/LRU/Random replacement, write-back/write-through, Hsiao SECDED ECC, and Zicbom.</small></small></td></tr>
+<tr><td align="center" valign="middle"><small><small><code>cache</code></small></small></td><td align="center" valign="middle"><small><small><code>formal</code></small></small></td><td align="center" valign="middle"><small><small>Configurable N-way set-associative L1/L2/L3 cache with FIFO/PLRU/LRU/Random replacement, write-back/write-through, Hsiao SECDED ECC, and Zicbom.</small></small></td></tr>
 <tr><td align="center" valign="middle"><small><small><code>cohdir</code></small></small></td><td align="center" valign="middle"><small><small><code>formal</code></small></small></td><td align="center" valign="middle"><small><small>Parameterized MSI directory home node enforcing SWMR invariants over CohIf semantics.</small></small></td></tr>
-<tr><td align="center" valign="middle"><small><small><code>iommu</code></small></small></td><td align="center" valign="middle"><small><small><code>simulated</code></small></small></td><td align="center" valign="middle"><small><small>IOMMU/SMMU DMA address translation unit with IOTLB, fault queue, and invalidation.</small></small></td></tr>
-<tr><td align="center" valign="middle"><small><small><code>iopmp</code></small></small></td><td align="center" valign="middle"><small><small><code>simulated</code></small></small></td><td align="center" valign="middle"><small><small>RISC-V IOPMP checker with TOR/NA4/NAPOT matching, RRID filtering, sticky lock bits, and violation capture.</small></small></td></tr>
+<tr><td align="center" valign="middle"><small><small><code>iommu</code></small></small></td><td align="center" valign="middle"><small><small><code>formal</code></small></small></td><td align="center" valign="middle"><small><small>IOMMU/SMMU DMA address translation unit with IOTLB, fault queue, and invalidation.</small></small></td></tr>
+<tr><td align="center" valign="middle"><small><small><code>iopmp</code></small></small></td><td align="center" valign="middle"><small><small><code>formal</code></small></small></td><td align="center" valign="middle"><small><small>RISC-V IOPMP checker with TOR/NA4/NAPOT matching, RRID filtering, sticky lock bits, and violation capture.</small></small></td></tr>
 </table>
 </div>
 
 <h3>Verify</h3>
 
 ```console
-$ xirang lint <package>
-$ xirang test <package>
+$ ran lint <package>
+$ ran test <package>
 ```
 
 <hr>
